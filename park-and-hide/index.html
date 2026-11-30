@@ -195,20 +195,8 @@
       max-width: 620px;
     }
 
-    /* ── VIDEO ── */
-    .showcase { background: var(--light); text-align: center; }
-    .showcase video {
-      max-width: min(420px, 100%);
-      width: 100%;
-      border-radius: 4px;
-      margin: 1rem auto 0;
-      display: block;
-      box-shadow: 0 16px 48px rgba(44,74,46,0.18);
-    }
-    .showcase p { margin: 0 auto; }
-
     /* ── FEATURES ── */
-    .features { background: var(--cream); }
+    .features { background: var(--light); }
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -216,7 +204,7 @@
       margin-top: 2.5rem;
     }
     .feature {
-      background: var(--light);
+      background: var(--cream);
       border: 1px solid rgba(44,74,46,0.12);
       border-radius: 4px;
       padding: 1.8rem;
@@ -233,18 +221,23 @@
     .screens { background: var(--light); }
     .screen-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
       gap: 1.5rem;
       margin-top: 2.5rem;
     }
-    .screen-grid img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      border-radius: 4px;
-      display: block;
-      border: 1px solid rgba(44,74,46,0.12);
-    }
+    .screen-grid a:first-child { grid-column: 1 / -1; }
+    .screen-grid img { width: 100%; height: auto; display: block; border-radius: 4px; }
+
+    /* ── BANNER + CLIPS (the frames are part of the pictures) ── */
+    .banner { margin-top: 3rem; width: min(820px, 100%); }
+    .banner video { width: 100%; height: auto; aspect-ratio: 616 / 300; display: block; }
+    .clips { background: var(--cream); }
+    .clips .container, .screens .container { max-width: 1264px; }
+    .clip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 2rem; margin-top: 2.5rem; }
+    .clip-grid img { width: 100%; max-width: 616px; height: auto; display: block; margin: 0 auto; }
+    /* the clips carry the Steam page colour outside their frame: cut to the frame + tag */
+    .clip-grid img { clip-path: polygon(0.000% 2.528%, 0.893% 1.124%, 89.610% 1.124%, 89.610% 0.000%, 97.078% 0.000%, 97.078% 1.124%, 99.107% 1.124%, 100.000% 2.528%, 100.000% 98.455%, 99.107% 100.000%, 0.893% 100.000%, 0.000% 98.455%); }
+    .clip-grid figcaption { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-top: 0.6rem; color: var(--forest); text-align: center; }
     .wip-note {
       font-size: 0.82rem;
       margin-top: 1.5rem;
@@ -337,17 +330,8 @@
     <a class="hero-cta" href="/blog/">Follow the Devlog</a>
     <a class="hero-cta-secondary" href="https://openmeadowgames.itch.io" target="_blank" rel="noopener">itch.io</a>
   </div>
-</section>
-
-<!-- SHOWCASE -->
-<section class="showcase">
-  <div class="container reveal">
-    <span class="section-label">Video</span>
-    <h2>The Coastal Cliffs</h2>
-    <p style="margin-left:auto;margin-right:auto;">The ocean rolling in along the cliffs.</p>
-    <video controls autoplay muted loop playsinline>
-      <source src="/blog/0707.mp4" type="video/mp4">
-    </video>
+  <div class="banner">
+    <video src="/images/steam/walks_v5_site.mp4" poster="/images/steam/walks_v5_site_still.png" autoplay muted loop playsinline aria-label="Three travellers walking the Coastal Cliffs, the pine forest and the beach"></video>
   </div>
 </section>
 
@@ -356,7 +340,7 @@
   <div class="container reveal">
     <span class="section-label">The Game</span>
     <h2>Walter's van</h2>
-    <p>Walter left you his camper van. Take it from the Coastal Cliffs to the pine forest and find somewhere to park for the night.</p>
+    <p>Walter signed his camper van over to you. Take it from the Coastal Cliffs to the pine forest and find somewhere to park for the night.</p>
 
     <div class="feature-grid">
       <div class="feature">
@@ -383,18 +367,35 @@
   </div>
 </section>
 
+<!-- CLIPS -->
+<section class="clips">
+  <div class="container">
+    <span class="section-label">In motion</span>
+    <h2>The game so far</h2>
+    <div class="clip-grid">
+      <figure><img src="/images/steam/van_interior_pet_lav_616.gif" width="616" height="356" alt="Petting a cat inside the camper van" loading="lazy"><figcaption>Make the van a home</figcaption></figure>
+      <figure><img src="/images/steam/roundabout_lav_616.gif" width="616" height="356" alt="Camping at night in the middle of a roundabout" loading="lazy"><figcaption>Sleep anywhere. Almost.</figcaption></figure>
+      <figure><img src="/images/steam/crafting_lav_616.gif" width="616" height="356" alt="Building a bed at the workbench" loading="lazy"><figcaption>Build your own furniture</figcaption></figure>
+      <figure><img src="/images/steam/sling_lav_616.gif" width="616" height="356" alt="Fishing from the beach with a slingcaster" loading="lazy"><figcaption>Fish off the beach</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- SCREENS -->
 <section class="screens">
-  <div class="container reveal">
+  <div class="container">
     <span class="section-label">Screenshots</span>
-    <h2>The game so far</h2>
+    <h2>Days and nights</h2>
     <div class="screen-grid">
-      <img src="/images/stealthcamping.png" alt="Park & Hide: stealth camping at night">
-      <img src="/images/PurpleRVplaceholder.png" alt="Park & Hide: the camper van in a meadow">
-      <img src="/images/ricardo-thumb.png" alt="Park & Hide: beach shoreline">
-      <img src="/images/ocean-water-card.png" alt="Park & Hide: animated ocean water at the Coastal Cliffs">
+      <a href="/images/steam/cliffs-fishing.png" target="_blank" rel="noopener"><img src="/images/steam/cliffs-fishing-1280.png" width="1280" height="720" alt="Park &amp; Hide: Fishing at the Coastal Cliffs" loading="lazy"></a>
+      <a href="/images/steam/rooftop-night.png" target="_blank" rel="noopener"><img src="/images/steam/rooftop-night-1280.png" width="1280" height="720" alt="Park &amp; Hide: Camping on a rooftop at night" loading="lazy"></a>
+      <a href="/images/steam/cooking-gazebo.png" target="_blank" rel="noopener"><img src="/images/steam/cooking-gazebo-1280.png" width="1280" height="720" alt="Park &amp; Hide: Cooking at the gazebo" loading="lazy"></a>
+      <a href="/images/steam/van-interior.png" target="_blank" rel="noopener"><img src="/images/steam/van-interior-1280.png" width="1280" height="720" alt="Park &amp; Hide: Inside the camper van" loading="lazy"></a>
+      <a href="/images/steam/dumpster.png" target="_blank" rel="noopener"><img src="/images/steam/dumpster-1280.png" width="1280" height="720" alt="Park &amp; Hide: Stealth camping inside a dumpster" loading="lazy"></a>
+      <a href="/images/steam/caught.png" target="_blank" rel="noopener"><img src="/images/steam/caught-1280.png" width="1280" height="720" alt="Park &amp; Hide: Getting caught" loading="lazy"></a>
+      <a href="/images/steam/crafting-bed.png" target="_blank" rel="noopener"><img src="/images/steam/crafting-bed-1280.png" width="1280" height="720" alt="Park &amp; Hide: Building a bed at the workbench" loading="lazy"></a>
     </div>
-    <p class="wip-note">All art is placeholder and work in progress.</p>
+    <p class="wip-note">Work in progress.</p>
   </div>
 </section>
 
