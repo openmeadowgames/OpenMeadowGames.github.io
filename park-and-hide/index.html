@@ -234,6 +234,7 @@
     .clips { background: var(--cream); }
     .clips .container, .screens .container { max-width: 1264px; }
     .clip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 2rem; margin-top: 2.5rem; }
+    .clip-grid figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .clip-grid img { width: 100%; max-width: 616px; height: auto; display: block; margin: 0 auto; }
     /* the clips carry the Steam page colour outside their frame: cut to the frame + tag */
     .clip-grid img { clip-path: polygon(0.000% 2.528%, 0.893% 1.124%, 89.610% 1.124%, 89.610% 0.000%, 97.078% 0.000%, 97.078% 1.124%, 99.107% 1.124%, 100.000% 2.528%, 100.000% 98.455%, 99.107% 100.000%, 0.893% 100.000%, 0.000% 98.455%); }
@@ -375,6 +376,7 @@
     <div class="clip-grid">
       <figure><img src="/images/steam/van_interior_pet_lav_616.gif" width="616" height="356" alt="Petting a cat inside the camper van" loading="lazy"><figcaption>Make the van a home</figcaption></figure>
       <figure><img src="/images/steam/roundabout_lav_616.gif" width="616" height="356" alt="Camping at night in the middle of a roundabout" loading="lazy"><figcaption>Sleep anywhere. Almost.</figcaption></figure>
+      <figure><img src="/images/steam/cookflip_lav_616.gif" width="616" height="356" alt="Flipping a trout in the pan at camp" loading="lazy"><figcaption>Cook what you catch</figcaption></figure>
       <figure><img src="/images/steam/crafting_lav_616.gif" width="616" height="356" alt="Building a bed at the workbench" loading="lazy"><figcaption>Build your own furniture</figcaption></figure>
       <figure><img src="/images/steam/sling_lav_616.gif" width="616" height="356" alt="Fishing from the beach with a slingcaster" loading="lazy"><figcaption>Fish off the beach</figcaption></figure>
     </div>
