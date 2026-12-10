@@ -9,6 +9,14 @@
   <atom:link href="https://openmeadowgames.com/feed.xml" rel="self" type="application/rss+xml"/>
 
   <item>
+    <title>Driving round the roundabout</title>
+    <link>https://openmeadowgames.com/blog/roundabout-drive.html</link>
+    <guid>https://openmeadowgames.com/blog/roundabout-drive.html</guid>
+    <pubDate>Thu, 10 Dec 2026 10:00:00 -0800</pubDate>
+    <description>I took the van into the City and drove it round the roundabout.</description>
+  </item>
+
+  <item>
     <title>Drawing the Lake Pools</title>
     <link>https://openmeadowgames.com/blog/drawing-lake-pools.html</link>
     <guid>https://openmeadowgames.com/blog/drawing-lake-pools.html</guid>
