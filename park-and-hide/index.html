@@ -15,14 +15,6 @@
   <meta property="og:image:height" content="998" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://openmeadowgames.com/images/park-and-hide-card.png" />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NBWSTQCE01"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-NBWSTQCE01');
-  </script>
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
@@ -30,7 +22,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="alternate" type="application/rss+xml" title="Open Meadow Games: Development Log" href="/feed.xml"/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="/fonts/fonts.css" rel="stylesheet"/>
+  <script src="/consent.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -38,7 +31,7 @@
       --forest:   #2C4A2E;
       --gold:     #C8A84B;
       --cream:    #F2EDE4;
-      --mist:     #8FA89C;
+      --mist:     #526B5E;
       --bark:     #5C3D2E;
       --light:    #FAFAF7;
     }
@@ -281,13 +274,15 @@
     /* ── FOOTER ── */
     footer {
       background: #1a2e1b;
-      color: rgba(242,237,228,0.4);
+      color: rgba(242,237,228,0.78);
       text-align: center;
       padding: 1.8rem 2rem;
       font-size: 0.8rem;
       letter-spacing: 0.04em;
     }
-    footer span { color: var(--gold); opacity: 0.7; }
+    footer span { color: var(--gold); }
+    footer .legal-links { margin-top: 0.6rem; }
+    footer .legal-links a { color: var(--gold); }
     footer p { max-width: none; margin-left: auto; margin-right: auto; text-align: center; color: inherit; font-size: inherit; line-height: 1.6; }
 
     /* ── RESPONSIVE ── */
@@ -426,7 +421,8 @@
 <!-- FOOTER -->
 <footer>
   <p>© 2026 <span>Open Meadow Games</span>, Vancouver, British Columbia, Canada. All rights reserved.</p>
-  <p style="margin-top:0.5rem;font-size:0.72rem;opacity:0.75;">All artwork, videos, screenshots, and text on this site, including all game content shown, are the property of Open Meadow Games and may not be reproduced or redistributed without written permission.</p>
+  <p style="margin-top:0.5rem;font-size:0.78rem;">All artwork, videos, screenshots, and text on this site, including all game content shown, are the property of Open Meadow Games and may not be reproduced or redistributed without written permission.</p>
+  <p class="legal-links"><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <button type="button" class="omg-cookie-link" onclick="omgCookieSettings()">Cookie settings</button></p>
 </footer>
 
 <script>

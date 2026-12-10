@@ -7,10 +7,11 @@
   <meta name="description" content="Privacy Policy for Open Meadow Games." />
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="/fonts/fonts.css" rel="stylesheet"/>
+  <script src="/consent.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --forest:#2C4A2E; --gold:#C8A84B; --cream:#F2EDE4; --mist:#8FA89C; }
+    :root { --forest:#2C4A2E; --gold:#C8A84B; --cream:#F2EDE4; --mist:#526B5E; }
     body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--forest); line-height:1.7; }
     nav { padding:1.2rem 2.5rem; border-bottom:1px solid rgba(44,74,46,0.1); }
     nav a { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--forest); text-decoration:none; }
@@ -21,7 +22,7 @@
     p, li { margin-bottom:0.7rem; }
     ul { padding-left:1.4rem; }
     a { color:var(--forest); }
-    footer { background:#1a2e1b; color:rgba(242,237,228,0.5); text-align:center; padding:1.8rem 2rem; font-size:0.8rem; }
+    footer { background:#1a2e1b; color:rgba(242,237,228,0.78); text-align:center; padding:1.8rem 2rem; font-size:0.8rem; }
     footer a { color:var(--gold); }
   </style>
 </head>
@@ -29,7 +30,7 @@
 <nav><a href="/">Open Meadow Games</a></nav>
 <main>
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: October 27, 2026</p>
+<p class="updated">Last updated: December 10, 2026</p>
 <p>Open Meadow Games ("we", "us") is a small indie game studio in British Columbia, Canada. This policy explains what information we collect through our website (openmeadowgames.com) and through our internal social media publishing tool, and how we use it.</p>
 
 <h2>Our social media publishing tool</h2>
@@ -43,7 +44,11 @@
 <p>This information is stored on a private server that we control. Access tokens are deleted when we disconnect an account. You can revoke the tool's access at any time from your TikTok app settings (Settings and privacy → Security → Apps and services).</p>
 
 <h2>Our website</h2>
-<p>Our website uses Google Analytics to understand how many people visit and which pages they view. Google Analytics uses cookies and collects information such as your approximate location, browser and device type. We use this only to improve the site. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>.</p>
+<p>When you first visit, we ask whether we may use Google Analytics. It only runs if you click Accept. If you click Decline, or close the page without choosing, no analytics script loads and no analytics cookies are set.</p>
+<p>If you accept, Google Analytics uses cookies to count visits and see which pages people view. It collects information such as your approximate location, browser and device type. We use this only to improve the site, never for advertising. Google may process this data outside Canada, and keeps it for no longer than 14 months.</p>
+<p>You can change your choice at any time with "Cookie settings" at the bottom of every page. Your choice itself is saved in your browser's local storage, not in a cookie, and is never sent to us.</p>
+<p>The fonts on this site are stored on our own server, so loading a page does not contact Google Fonts.</p>
+<p>Our pages link to other sites, such as Discord, Bluesky, Instagram, TikTok, Threads and itch.io. Those sites have their own privacy policies, which apply when you visit them.</p>
 <p>If you email us, we keep your message and email address only to reply to you.</p>
 
 <h2>Children</h2>
@@ -58,6 +63,6 @@
 <h2>Contact</h2>
 <p>Open Meadow Games · Vancouver, British Columbia, Canada · <a href="mailto:hello@openmeadowgames.com">hello@openmeadowgames.com</a></p>
 </main>
-<footer><p>© 2026 Open Meadow Games — Vancouver, British Columbia, Canada · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p></footer>
+<footer><p>© 2026 Open Meadow Games — Vancouver, British Columbia, Canada · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <button type="button" class="omg-cookie-link" onclick="omgCookieSettings()">Cookie settings</button></p></footer>
 </body>
 </html>
