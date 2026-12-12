@@ -11,443 +11,699 @@
   <meta property="og:description" content="A cozy stealth camping game. Find a spot for the night, fix up your van and meet the locals." />
   <meta property="og:url" content="https://openmeadowgames.com/park-and-hide/" />
   <meta property="og:image" content="https://openmeadowgames.com/images/steam/rooftop-night-1280.png" />
-  <meta property="og:image:width" content="1900" />
-  <meta property="og:image:height" content="998" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://openmeadowgames.com/images/steam/rooftop-night-1280.png" />
   <link rel="icon" href="/favicon.ico" sizes="any"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"/>
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"/>
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
   <link rel="alternate" type="application/rss+xml" title="Open Meadow Games: Development Log" href="/feed.xml"/>
-  <link href="/fonts/fonts.css" rel="stylesheet"/>
   <script src="/consent.js"></script>
   <style>
+    @font-face { font-family: "Pixelify Sans"; src: url("/fonts/PixelifySans.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Fredoka"; src: url("/fonts/Fredoka-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Fredoka"; src: url("/fonts/Fredoka-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --forest:   #2C4A2E;
-      --gold:     #C8A84B;
-      --cream:    #F2EDE4;
-      --mist:     #526B5E;
-      --bark:     #5C3D2E;
-      --light:    #FAFAF7;
+      /* sampled from the title art */
+      --dusk-top: #6b5c8a;
+      --dusk-mid: #9f7ba0;
+      --dusk-rose: #c799b0;
+      --peach: #fccc92;
+      --cream: #fdf3e7;
+      --paper: #fffaf3;
+      --lav: #cfc2ec;
+      --lav-deep: #8a6fc4;
+      --van: #b9a6e6;
+      --maple: #e35c48;
+      --maple-deep: #b42c35;
+      --gold: #de9e4a;
+      --night: #1b1838;
+      --night-2: #2b2452;
+      --ink: #3d2f4f;
+      --ink-soft: #6c5b7d;
+      --shadow: 0 10px 30px rgba(61, 47, 79, .14);
+      --radius: 18px;
     }
 
     html { scroll-behavior: smooth; }
-
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--ink);
       background: var(--cream);
-      color: var(--forest);
       overflow-x: hidden;
     }
+    img { max-width: 100%; display: block; }
+    .px { image-rendering: pixelated; image-rendering: crisp-edges; }
+    h1, h2, h3, .kicker, .btn, .nav-brand, .nav-links a { font-family: "Pixelify Sans", "Fredoka", sans-serif; }
+    h2 { font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.1; font-weight: 400; }
+    h3 { font-size: 1.55rem; font-weight: 400; line-height: 1.15; }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.2rem 2.5rem;
-      background: rgba(242,237,228,0.88);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(44,74,46,0.1);
+    /* the section label: a little leaf either side, from the maple's colours */
+    .kicker {
+      display: inline-flex; align-items: center; gap: .6em;
+      color: var(--maple-deep); text-transform: uppercase; letter-spacing: .12em;
+      font-size: .95rem; margin-bottom: .6rem;
     }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      color: var(--forest);
-      text-decoration: none;
-      letter-spacing: 0.02em;
-    }
-    .nav-logo span { color: var(--gold); }
-    nav ul {
-      list-style: none;
-      display: flex; gap: 2rem;
-    }
-    nav ul a {
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--forest);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.75;
-      transition: opacity 0.2s;
-    }
-    nav ul a:hover { opacity: 1; }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 70vh;
-      display: flex; flex-direction: column;
-      justify-content: center; align-items: center;
-      text-align: center;
-      padding: 8rem 2rem 4rem;
-      background: linear-gradient(180deg, #e8f0e9 0%, var(--cream) 60%);
+    .kicker::before, .kicker::after {
+      content: ""; width: 4px; height: 4px; background: var(--maple);
+      box-shadow: 4px 0 var(--maple), 0 4px var(--gold), 4px 4px var(--maple-deep), 8px -4px var(--gold);
+      margin-right: 10px; transform: translateY(-2px);
     }
 
-    .game-status {
-      display: inline-block;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      border-radius: 2px;
-      margin-bottom: 1.4rem;
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+      font-size: 1.2rem; padding: .75em 1.5em; border-radius: 14px;
+      text-decoration: none; border: 0; cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
     }
+    .btn-epic { background: #18181c; color: #fff; box-shadow: 0 5px 0 #000; }
+    .btn-epic img { height: 30px; width: auto; }
+    .btn-epic:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #000; }
+    .btn-epic:active { transform: translateY(2px); box-shadow: 0 3px 0 #000; }
+    .btn-discord { background: #fff; color: var(--ink); box-shadow: 0 5px 0 #c9bfe0; }
+    .btn-discord img { width: 24px; height: auto; }
+    .btn-discord:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #c9bfe0; }
+    .btn-discord:active { transform: translateY(2px); box-shadow: 0 3px 0 #c9bfe0; }
+    .btn-ghost { background: rgba(255,250,243,.8); color: var(--ink); box-shadow: 0 5px 0 rgba(61,47,79,.25); backdrop-filter: blur(6px); }
+    .btn-ghost:hover { transform: translateY(-3px); background: #fff; }
 
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3rem, 8vw, 6rem);
-      line-height: 1.05;
-      color: var(--forest);
-      margin-bottom: 0.4em;
+    /* ── Nav: a floating pill ── */
+    .nav {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 50; width: min(1100px, calc(100% - 24px));
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: .45rem .6rem .45rem 1rem; border-radius: 999px;
+      background: rgba(255, 250, 243, .78);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
     }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--gold);
+    .nav-brand { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--ink); font-size: 1.3rem; }
+    .nav-fire { width: 40px; height: 40px; background: url("/images/title/campfire_sheet.png") 0 0 / 320px 40px no-repeat; image-rendering: pixelated; }
+    .nav-links { display: flex; align-items: center; gap: .2rem; list-style: none; }
+    .nav-links a:not(.btn) {
+      text-decoration: none; color: var(--ink-soft); font-size: 1.1rem;
+      padding: .4em .8em; border-radius: 999px; transition: background .15s, color .15s;
     }
-
-    .hero-tagline {
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-      font-weight: 300;
-      color: var(--bark);
-      max-width: 560px;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .hero-cta {
-      display: inline-block;
-      padding: 0.85rem 2.2rem;
-      background: var(--forest);
-      color: var(--cream);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-radius: 2px;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .hero-cta:hover { background: var(--bark); transform: translateY(-2px); }
-    /* Store badge button: the official Epic logo file, white on black, unaltered (Epic logo guidelines) */
-    .hero-cta-store { display: inline-flex; align-items: center; gap: 1.4rem; padding: 0.9rem 2.6rem; background: #121212; font-size: 1.15rem; border-radius: 4px; }
-    .hero-cta-store:hover { background: #2a2a2a; }
-    .hero-cta-store img { display: block; width: 190px; height: 68px; }
+    .nav-links a:not(.btn):hover { background: var(--lav); color: var(--ink); }
+    .nav .btn { font-size: 1rem; padding: .5em 1.1em; box-shadow: 0 4px 0 #000; }
+    .nav .btn img { height: 22px; }
+    .nav-studio { font-size: .95rem !important; }
+    .nav-links li + li .btn { margin-left: .3rem; }
+    .nav .btn-discord { box-shadow: 0 4px 0 #c9bfe0; }
+    .nav .btn-discord img { height: auto; width: 22px; }
     @media (max-width: 520px) {
-      .hero-cta-store { gap: 0.9rem; padding: 0.7rem 1.4rem; font-size: 0.95rem; }
-      .hero-cta-store img { width: 140px; height: 50px; }
+      .nav { gap: .4rem; padding-left: .6rem; }
+      .nav .btn { font-size: .82rem; padding: .5em .65em; gap: .4em; }
+      .nav .btn img { height: 18px; }
+      .nav .btn-discord img { width: 18px; }
+      .nav-links li + li .btn { margin-left: .15rem; }
     }
-    /* Store button on its own row, Discord + Devlog side by side under it (user markup 2026-12-10) */
-    .hero-actions-break { flex-basis: 100%; height: 0; }
-    .hero-actions .hero-cta-secondary { min-width: 11rem; min-height: 3.1rem; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
-    .hero-actions .hero-cta-discord { display: inline-flex; flex-direction: row; white-space: nowrap; align-items: center; justify-content: center; gap: 0.6rem; }
-    .hero-actions .hero-cta-discord img { flex: none; display: block; width: 26px; height: 20px; }
-
-    .hero-cta-secondary {
-      display: inline-block;
-      padding: 0.85rem 2.2rem;
-      background: none;
-      border: 1px solid var(--forest);
-      color: var(--forest);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-radius: 2px;
-      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    @media (max-width: 370px) { .nav-fire { display: none; } }
+    @media (max-width: 1020px) {
+      .nav-links li.hide-sm { display: none; }
     }
-    .hero-cta-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
-
-    /* ── SECTIONS ── */
-    section { padding: 5rem 2rem; }
-    .container { max-width: 1000px; margin: 0 auto; }
-
-    .section-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.8rem;
-      display: block;
-    }
-
-    h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      color: var(--forest);
-      margin-bottom: 1.5rem;
-      line-height: 1.2;
-    }
-
-    p {
-      font-size: 1.05rem;
-      line-height: 1.8;
-      color: var(--bark);
-      max-width: 620px;
-    }
-
-    /* ── FEATURES ── */
-    .features { background: var(--light); }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-    }
-    .feature {
-      background: var(--cream);
-      border: 1px solid rgba(44,74,46,0.12);
-      border-radius: 4px;
-      padding: 1.8rem;
-    }
-    .feature h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      color: var(--forest);
-      margin-bottom: 0.6rem;
-    }
-    .feature p { font-size: 0.95rem; }
-
-    /* ── SCREENS ── */
-    .screens { background: var(--light); }
-    .screen-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
-      gap: 1.5rem;
-      margin-top: 2.5rem;
-    }
-    .screen-grid a:first-child { grid-column: 1 / -1; }
-    .screen-grid img { width: 100%; height: auto; display: block; border-radius: 4px; }
-
-    /* ── BANNER + CLIPS (the frames are part of the pictures) ── */
-    .banner { margin-top: 3rem; width: min(820px, 100%); }
-    .banner video { width: 100%; height: auto; aspect-ratio: 616 / 300; display: block; }
-    .clips { background: var(--cream); }
-    .clips .container, .screens .container { max-width: 1264px; }
-    .clip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 2rem; margin-top: 2.5rem; }
-    .clip-grid figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .clip-grid img { width: 100%; max-width: 616px; height: auto; display: block; margin: 0 auto; }
-    /* the clips carry the Steam page colour outside their frame: cut to the frame + tag */
-    .clip-grid img { clip-path: polygon(0.000% 2.528%, 0.893% 1.124%, 89.610% 1.124%, 89.610% 0.000%, 97.078% 0.000%, 97.078% 1.124%, 99.107% 1.124%, 100.000% 2.528%, 100.000% 98.455%, 99.107% 100.000%, 0.893% 100.000%, 0.000% 98.455%); }
-    .clip-grid figcaption { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-top: 0.6rem; color: var(--forest); text-align: center; }
-    .wip-note {
-      font-size: 0.82rem;
-      margin-top: 1.5rem;
-      color: var(--mist);
-      font-style: italic;
-    }
-
-    /* ── FOLLOW ── */
-    .follow {
-      background: var(--forest);
-      color: var(--cream);
-      text-align: center;
-    }
-    .follow h2 { color: var(--cream); }
-    .follow p { color: rgba(242,237,228,0.7); margin: 0 auto 2.5rem; }
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-    }
-    .social-link {
-      display: inline-block;
-      padding: 0.7rem 1.6rem;
-      border: 1px solid rgba(242,237,228,0.3);
-      color: var(--cream);
-      text-decoration: none;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border-radius: 2px;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .social-link:hover {
-      background: rgba(242,237,228,0.1);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: #1a2e1b;
-      color: rgba(242,237,228,0.78);
-      text-align: center;
-      padding: 1.8rem 2rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-    }
-    footer span { color: var(--gold); }
-    footer .legal-links { margin-top: 0.6rem; }
-    footer .legal-links a { color: var(--gold); }
-    footer p { max-width: none; margin-left: auto; margin-right: auto; text-align: center; color: inherit; font-size: inherit; line-height: 1.6; }
-
-    /* ── RESPONSIVE ── */
+    .nav-brand, .nav .btn { white-space: nowrap; }
     @media (max-width: 700px) {
-      nav { padding: 1rem 1.2rem; }
-      nav ul { gap: 0.9rem; }
-      nav ul a { font-size: 0.7rem; }
+      .nav-brand span:not(.nav-fire) { display: none; }
     }
 
-    /* ── SCROLL REVEAL ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+    /* ── Hero: the title scene, rebuilt from its layers ── */
+    /* the hero is a scroll track: the scene sticks while you scroll through it,
+       and the scroll drives the title screen's opening pan (sky first, then down) */
+    .hero { position: relative; height: 230vh; background: var(--dusk-top); }
+    .hero-sticky { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; }
+    .scroll-hint {
+      position: absolute; left: 50%; bottom: 46px; z-index: 5; transform: translateX(-50%);
+      font-family: "Pixelify Sans", sans-serif; color: #fff; font-size: 1rem; text-align: center;
+      text-shadow: 0 2px 0 rgba(61,47,79,.5); transition: opacity .4s;
+      animation: hint 1.6s ease-in-out infinite;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
+    @keyframes hint { 0%, 100% { margin-bottom: 0; } 50% { margin-bottom: -6px; } }
+    .stage {
+      position: absolute; left: 0; bottom: 0;
+      width: calc(640px * var(--s)); height: calc(600px * var(--s));
+      transform-origin: 0 0;
+    }
+    .plane { position: absolute; inset: 0; will-change: transform; }
+    .layer { position: absolute; image-rendering: pixelated; pointer-events: none; }
+    .full { left: 0; width: calc(640px * var(--s)); height: calc(360px * var(--s)); top: calc(240px * var(--s)); }
+    .sky-top { left: 0; top: 0; width: calc(640px * var(--s)); height: calc(240px * var(--s)); }
+    .sun-glow {
+      position: absolute; border-radius: 50%;
+      width: calc(150px * var(--s)); height: calc(150px * var(--s));
+      left: calc((92px - 75px) * var(--s)); top: calc((240px + 212px - 75px) * var(--s));
+      background: radial-gradient(circle, rgba(255, 224, 160, .55), rgba(255, 200, 140, 0) 65%);
+    }
+    .sun { left: calc((92px - 29.5px) * var(--s)); top: calc((240px + 212px - 29.5px) * var(--s)); width: calc(59px * var(--s)); }
+    .cloud { position: absolute; image-rendering: pixelated; }
+    .sway { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; }
+    .campfire-cold { width: calc(40px * var(--s)); left: calc(326px * var(--s)); top: calc((240px + 292px) * var(--s)); }
+    .cat-in { visibility: hidden; }
+    .leaf { position: absolute; width: calc(1px * var(--s)); height: calc(1px * var(--s)); pointer-events: none; }
+
+    .hero-copy {
+      position: absolute; z-index: 5; left: 0; right: 0; top: 0;
+      padding: clamp(84px, 13vh, 140px) clamp(20px, 6vw, 90px) 0;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;
+      pointer-events: none;
+    }
+    .hero-copy > * { pointer-events: auto; }
+    .logo { width: clamp(240px, 30vw, 460px); height: auto; animation: bob 5s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(61,47,79,.3)); margin-left: -10px; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .tagline {
+      font-size: clamp(1.2rem, 2.3vw, 1.6rem); font-weight: 700; color: #fff; max-width: 32ch;
+      text-shadow: 0 2px 0 rgba(61,47,79,.55), 0 0 18px rgba(61,47,79,.35);
+    }
+    .status { font-family: "Pixelify Sans", sans-serif; color: var(--paper); background: rgba(61,47,79,.55); padding: .2em .8em; border-radius: 999px; font-size: 1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .4rem; }
+    @media (min-width: 641px) and (max-width: 1600px) { .hero-actions .btn-ghost { display: none; } }
+    @media (max-width: 640px) {
+      .hero-copy { align-items: center; text-align: center; padding-top: 90px; }
+      .hero-actions .btn-ghost { display: none; }
+      .btn { font-size: 1.05rem; padding: .65em 1.1em; }
+      .logo { margin-left: 0; }
+      .hero-actions { justify-content: center; }
+    }
+
+
+    /* ── Sections ── */
+    section { position: relative; padding: clamp(70px, 10vw, 120px) 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .center { text-align: center; }
+    .about .container { max-width: 760px; }
+    .about p { font-size: 1.3rem; color: var(--ink-soft); margin-top: 1rem; }
+
+    .features { padding-top: 0; }
+    .feature {
+      display: grid; grid-template-columns: 636px 1fr; gap: clamp(24px, 4vw, 56px);
+      align-items: center; margin-top: clamp(48px, 8vw, 90px);
+    }
+    .feature:nth-of-type(even) { grid-template-columns: 1fr 636px; }
+    .feature:nth-of-type(even) .feature-media { order: 2; }
+    .feature-media {
+      border-radius: var(--radius); overflow: hidden; background: var(--paper);
+      padding: 10px; box-shadow: var(--shadow);
+    }
+    .feature-media img { border-radius: 10px; width: 616px; max-width: 100%; height: auto; image-rendering: pixelated; }
+    .feature h3 { color: var(--ink); margin-bottom: .5rem; }
+    .feature p { color: var(--ink-soft); }
+    @media (max-width: 1000px) {
+      .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; }
+      .feature-media img { image-rendering: auto; }
+      .feature:nth-of-type(even) .feature-media { order: 0; }
+    }
+
+    .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(48px, 8vw, 90px); }
+    .quick div { background: var(--paper); border-radius: var(--radius); padding: 1.3rem 1.4rem; box-shadow: var(--shadow); }
+    .quick h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+    .quick p { color: var(--ink-soft); font-size: 1.05rem; }
+    @media (max-width: 760px) { .quick { grid-template-columns: 1fr; } }
+
+    /* gallery: snapshots pinned on a board, open them big on the page */
+    .gallery { background: linear-gradient(var(--cream), #f3e4ef 30%, #e8dcf3); }
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 2.2rem; }
+    .shot {
+      background: var(--paper); padding: 8px 8px 0; border-radius: 6px; border: 0; cursor: zoom-in;
+      box-shadow: var(--shadow); font: inherit; color: var(--ink-soft);
+    }
+    .shot img { width: 100%; height: auto; border-radius: 3px; image-rendering: auto; }
+    .shot span { display: block; padding: .45rem 0 .55rem; font-size: .95rem; }
+    @media (max-width: 760px) { .shots { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 460px) { .shots { grid-template-columns: 1fr; } }
+    .wip-note { margin-top: 1.6rem; color: var(--ink-soft); font-size: .95rem; }
+
+    dialog.lightbox { border: 0; background: transparent; max-width: 94vw; max-height: 94vh; margin: auto; }
+    dialog.lightbox::backdrop { background: rgba(27, 24, 56, .82); }
+    dialog.lightbox img { max-width: 94vw; max-height: 86vh; image-rendering: pixelated; border-radius: 6px; }
+    .lightbox-close { position: absolute; top: 6px; right: 6px; background: var(--paper); border: 0; border-radius: 999px; width: 40px; height: 40px; font-size: 1.4rem; cursor: pointer; }
+
+    /* ── Night band: the same cliff after dark ── */
+    .night {
+      color: #ece6ff; padding: 0; overflow: hidden;
+      background: linear-gradient(#e8dcf3, var(--night-2) 1px, var(--night));
+    }
+    .night-scene { position: relative; height: clamp(520px, 62vw, 920px); overflow: hidden; }
+    .night .stage { bottom: 0; }
+    .night .graded { filter: brightness(.42) saturate(.55) hue-rotate(-18deg) contrast(1.05); }
+    .night .glow-add { mix-blend-mode: screen; }
+    .moon { width: calc(35px * var(--s)); left: calc((300px - 17.5px) * var(--s)); top: calc((240px + 95px - 17.5px) * var(--s)); }
+    .moon-halo {
+      position: absolute; border-radius: 50%;
+      width: calc(110px * var(--s)); height: calc(110px * var(--s));
+      left: calc((300px - 55px) * var(--s)); top: calc((240px + 95px - 55px) * var(--s));
+      background: radial-gradient(circle, rgba(180, 200, 255, .32), rgba(180, 200, 255, 0) 65%);
+    }
+    .fire-glow {
+      position: absolute; border-radius: 50%;
+      width: calc(120px * var(--s)); height: calc(90px * var(--s));
+      left: calc((346px - 60px) * var(--s)); top: calc((240px + 316px - 45px) * var(--s));
+      background: radial-gradient(ellipse, rgba(255, 150, 70, .45), rgba(255, 150, 70, 0) 65%);
+      animation: flick 2.4s steps(6) infinite;
+    }
+    @keyframes flick { 0%,100% { opacity: .9; } 30% { opacity: .7; } 55% { opacity: 1; } 80% { opacity: .78; } }
+    .campfire { width: calc(40px * var(--s)); height: calc(40px * var(--s)); left: calc(326px * var(--s)); top: calc((240px + 292px) * var(--s));
+      background: url("/images/title/campfire_sheet.png") 0 0 / calc(320px * var(--s)) 100% no-repeat; }
+    .star { position: absolute; width: calc(1px * var(--s)); height: calc(1px * var(--s)); background: #fff; animation: twinkle var(--tw, 3s) steps(1) infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    .firefly { position: absolute; width: calc(1px * var(--s)); height: calc(1px * var(--s)); background: #fff4a8; box-shadow: 0 0 calc(3px * var(--s)) #ffe46a; border-radius: 1px; }
+    .night-copy {
+      position: absolute; z-index: 5; top: clamp(40px, 8vw, 110px); left: clamp(20px, 6vw, 90px);
+      max-width: 520px; padding: 1.6rem 1.8rem; border-radius: var(--radius);
+      background: rgba(27, 24, 56, .55); backdrop-filter: blur(4px);
+    }
+    @media (max-width: 640px) { .night-copy { left: 12px; right: 12px; text-align: center; } .night-copy .hero-actions { justify-content: center; } }
+    .night-copy .kicker { color: var(--peach); }
+    .night-copy .kicker::before, .night-copy .kicker::after { background: var(--peach); box-shadow: 4px 0 var(--peach), 0 4px var(--gold), 4px 4px var(--peach), 8px -4px var(--gold); }
+    .night-copy h2 { color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+    .night-copy p { margin: .8rem 0 1.4rem; max-width: 34ch; color: #d9d0f2; }
+
+    /* ── Follow + footer ── */
+    .follow { background: var(--night); color: #d9d0f2; padding-top: 30px; }
+    .follow h2 { color: #fff; }
+    .follow .kicker { color: var(--peach); }
+    .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.4rem; }
+    .socials a {
+      color: #ece6ff; text-decoration: none; border: 2px solid rgba(207,194,236,.35);
+      padding: .45em 1.1em; border-radius: 999px; transition: background .15s, border-color .15s;
+    }
+    .socials a:hover { background: rgba(207,194,236,.15); border-color: var(--lav); }
+    footer { background: var(--night); color: #9f93c2; text-align: center; padding: 30px 24px 40px; font-size: .85rem; border-top: 1px solid rgba(207,194,236,.12); }
+    footer a, footer button { color: #cfc2ec; }
+    footer button { background: none; border: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+    footer p + p { margin-top: .5rem; }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    html.preview .reveal { transition: none; }
+    html.preview .hero { height: auto; } html.preview .hero-sticky { height: 900px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="/">Open <em>Meadow</em> <span>Games</span></a>
-  <ul>
-    <li><a href="/#about">Studio</a></li>
-    <li><a href="/park-and-hide/">Park & Hide</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/#connect">Connect</a></li>
+<nav class="nav" aria-label="Page">
+  <a class="nav-brand" href="#top"><span class="nav-fire" aria-hidden="true"></span><span>Park &amp; Hide</span></a>
+  <ul class="nav-links">
+    <li class="hide-sm"><a href="#about">About</a></li>
+    <li class="hide-sm"><a href="#features">Features</a></li>
+    <li class="hide-sm"><a href="#gallery">Snapshots</a></li>
+    <li class="hide-sm"><a class="nav-studio" href="/blog/">Devlog</a></li>
+    <li><a class="btn btn-discord" href="https://discord.gg/yDVavx8ad" target="_blank" rel="noopener" aria-label="Join our Discord"><img src="/images/discord/discord-symbol-blurple.svg" alt="" width="24" height="18"><span>Join us on Discord</span></a></li>
+    <li><a class="btn btn-epic" href="https://store.epicgames.com/p/park-and-hide-9b540d" target="_blank" rel="noopener"><span>Wishlist</span><img src="/images/epic/egs-logo-horizontal-white.svg" alt="on the Epic Games Store" width="66" height="24"></a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <span class="game-status">In Development</span>
-  <h1>Park <em>&</em> Hide</h1>
-  <p class="hero-tagline">A cozy stealth camping game about living out of a camper van.</p>
-  <div class="hero-actions">
-    <a class="hero-cta hero-cta-store" href="https://store.epicgames.com/p/park-and-hide-9b540d" target="_blank" rel="noopener"><span>Wishlist on</span><img src="/images/epic/egs-logo-horizontal-white.svg" alt="Epic Games Store" width="190" height="68"></a>
-    <span class="hero-actions-break" aria-hidden="true"></span>
-    <a href="https://discord.gg/yDVavx8ad" target="_blank" rel="noopener" class="hero-cta-secondary hero-cta-discord"><img src="/images/discord/discord-symbol-blurple.svg" alt="" width="26" height="20"><span>Join our Discord!</span></a>
-    <a class="hero-cta-secondary" href="/blog/">Devlog</a>
-  </div>
-  <div class="banner">
-    <video src="/images/steam/walks_v5_site.mp4" poster="/images/steam/walks_v5_site_still.png" autoplay muted loop playsinline aria-label="Three travellers walking the Coastal Cliffs, the pine forest and the beach"></video>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="features">
-  <div class="container reveal">
-    <span class="section-label">The Game</span>
-    <h2>Walter's van</h2>
-    <p>Walter signed his camper van over to you. Take it from the Coastal Cliffs to the pine forest and find somewhere to park for the night.</p>
-
-    <div class="feature-grid">
-      <div class="feature">
-        <h3>Places to sleep</h3>
-        <p>Some spots are quiet. Some are the middle of a roundabout.</p>
-      </div>
-      <div class="feature">
-        <h3>Nights in the van</h3>
-        <p>Stay out of sight until the sun comes up.</p>
-      </div>
-      <div class="feature">
-        <h3>The van</h3>
-        <p>Build furniture, decorate the inside and fix it up.</p>
-      </div>
-      <div class="feature">
-        <h3>The locals</h3>
-        <p>Some of them knew Walter. Get to know them and they'll write to you.</p>
-      </div>
-      <div class="feature">
-        <h3>Romance</h3>
-        <p>Sit with someone at sunset and see where it goes.</p>
-      </div>
-      <div class="feature">
-        <h3>Cozy stealth</h3>
-        <p>There's no combat. You just need somewhere to park.</p>
-      </div>
+<!-- HERO: the title screen's cliff at golden hour -->
+<header class="hero" id="top">
+ <div class="hero-sticky">
+  <div class="stage" id="heroStage" aria-hidden="true">
+    <div class="plane" data-pan="240">
+      <img class="layer sky-top" src="/images/title/sky_top.png" alt="">
+      <img class="layer full" src="/images/title/sky.png" alt="">
+      <div class="sun-glow"></div>
+      <img class="layer sun" src="/images/title/sun.png" alt="">
+    </div>
+    <div class="plane clouds" data-pan="340"></div>
+    <div class="plane" data-pan="275">
+      <img class="layer full" src="/images/title/mid.png" alt="">
+    </div>
+    <div class="plane fg" data-pan="430">
+      <img class="layer full" src="/images/title/woods_glow.png" alt="">
+      <img class="layer full" src="/images/title/fg.png" alt="">
+      <div class="sway" data-name="gold" data-x="436" data-y="44" data-w="168" data-h="232"></div>
+      <div class="sway" data-name="red" data-x="500" data-y="28" data-w="140" data-h="264"></div>
+      <img class="layer full" src="/images/title/right_front.png" alt="">
+      <img class="layer full" src="/images/title/van.png" alt="">
+      <img class="layer full cat-in" data-breath="3.4" data-phase="0" src="/images/title/cat_0_in.png" alt="">
+      <img class="layer full cat-in" data-breath="4.1" data-phase="0.55" src="/images/title/cat_1_in.png" alt="">
+      <img class="layer campfire-cold" src="/images/title/campfire_cold.png" alt="">
+      <img class="layer full" src="/images/title/fern_front.png" alt="">
+      <div class="leaves"></div>
     </div>
   </div>
-</section>
 
-<!-- CLIPS -->
-<section class="clips">
-  <div class="container">
-    <span class="section-label">In motion</span>
-    <h2>The game so far</h2>
-    <div class="clip-grid">
-      <figure><img src="/images/steam/van_interior_pet_lav_616.gif" width="616" height="356" alt="Petting a cat inside the camper van" loading="lazy"><figcaption>Make the van a home</figcaption></figure>
-      <figure><img src="/images/steam/roundabout_lav_616.gif" width="616" height="356" alt="Camping at night in the middle of a roundabout" loading="lazy"><figcaption>Sleep anywhere. Almost.</figcaption></figure>
-      <figure><img src="/images/steam/cookflip_lav_616.gif" width="616" height="356" alt="Flipping a trout in the pan at camp" loading="lazy"><figcaption>Cook what you catch</figcaption></figure>
-      <figure><img src="/images/steam/crafting_lav_616.gif" width="616" height="356" alt="Building a bed at the workbench" loading="lazy"><figcaption>Build your own furniture</figcaption></figure>
-      <figure><img src="/images/steam/sling_v5_lav_616.gif" width="616" height="356" alt="Fishing from the beach with a slingcaster" loading="lazy"><figcaption>Fish off the beach</figcaption></figure>
+  <div class="hero-copy">
+    <span class="status">In development</span>
+    <h1><img class="logo" src="/images/park-and-hide-logo.png" alt="Park &amp; Hide: Cozy Stealth Camping" width="920" height="639"></h1>
+    <p class="tagline">A cozy stealth camping game about living out of a camper van.</p>
+    <div class="hero-actions">
+      <a class="btn btn-epic" href="https://store.epicgames.com/p/park-and-hide-9b540d" target="_blank" rel="noopener"><span>Wishlist on</span><img src="/images/epic/egs-logo-horizontal-white.svg" alt="Epic Games Store" width="84" height="30"></a>
+      <a class="btn btn-discord" href="https://discord.gg/yDVavx8ad" target="_blank" rel="noopener"><img src="/images/discord/discord-symbol-blurple.svg" alt="" width="24" height="18"><span>Join our Discord!</span></a>
+      <a class="btn btn-ghost" href="/blog/">Read the devlog</a>
     </div>
   </div>
-</section>
+  <div class="scroll-hint" aria-hidden="true">Scroll down<br>&#9660;</div>
+ </div>
+</header>
 
-<!-- SCREENS -->
-<section class="screens">
-  <div class="container">
-    <span class="section-label">Screenshots</span>
-    <h2>Days and nights</h2>
-    <div class="screen-grid">
-      <a href="/images/steam/rooftop-night.png" target="_blank" rel="noopener"><img src="/images/steam/rooftop-night-1280.png" width="1280" height="720" alt="Park &amp; Hide: Camping on a rooftop at night" loading="lazy"></a>
-      <a href="/images/steam/cooking-gazebo.png" target="_blank" rel="noopener"><img src="/images/steam/cooking-gazebo-1280.png" width="1280" height="720" alt="Park &amp; Hide: Cooking at the gazebo" loading="lazy"></a>
-      <a href="/images/steam/van-interior.png" target="_blank" rel="noopener"><img src="/images/steam/van-interior-1280.png" width="1280" height="720" alt="Park &amp; Hide: Inside the camper van" loading="lazy"></a>
-      <a href="/images/steam/dumpster.png" target="_blank" rel="noopener"><img src="/images/steam/dumpster-1280.png" width="1280" height="720" alt="Park &amp; Hide: Stealth camping inside a dumpster" loading="lazy"></a>
-      <a href="/images/steam/caught.png" target="_blank" rel="noopener"><img src="/images/steam/caught-1280.png" width="1280" height="720" alt="Park &amp; Hide: Getting caught" loading="lazy"></a>
-      <a href="/images/steam/crafting-bed.png" target="_blank" rel="noopener"><img src="/images/steam/crafting-bed-1280.png" width="1280" height="720" alt="Park &amp; Hide: Building a bed at the workbench" loading="lazy"></a>
+<main>
+  <section class="about center" id="about">
+    <div class="container">
+      <span class="kicker reveal">The story</span>
+      <h2 class="reveal">Walter's van</h2>
+      <p class="reveal">Walter signed his camper van over to you. Take it from the Coastal Cliffs to the pine forest and find somewhere to park for the night.</p>
     </div>
-    <p class="wip-note">Work in progress.</p>
-  </div>
-</section>
+  </section>
 
-<!-- FOLLOW -->
-<section class="follow">
-  <div class="container reveal">
-    <span class="section-label" style="color:var(--gold)">Follow</span>
-    <h2>The devlog</h2>
-    <p>I post updates on the devlog as I make the game.</p>
-    <div class="social-links">
-      <a class="social-link" href="/blog/">Devlog</a>
-      <a class="social-link" href="https://discord.gg/yDVavx8ad" target="_blank" rel="noopener">Discord</a>
-      <a class="social-link" href="https://instagram.com/openmeadowgames" target="_blank" rel="noopener">Instagram</a>
-      <a class="social-link" href="https://x.com/openmeadowgames" target="_blank" rel="noopener">Twitter / X</a>
-      <a class="social-link" href="https://bsky.app/profile/openmeadowgames.bsky.social" target="_blank" rel="noopener">Bluesky</a>
-      <a class="social-link" href="https://tiktok.com/@open.meadow.games" target="_blank" rel="noopener">TikTok</a>
-      <a class="social-link" href="/feed.xml">RSS</a>
+  <section class="features" id="features">
+    <div class="container">
+      <div class="center"><span class="kicker reveal">Life in the van</span></div>
+
+      <div class="feature reveal">
+        <div class="feature-media"><img src="/images/steam/roundabout_lav_616.gif" width="616" height="356" alt="Camping at night in the middle of a roundabout" loading="lazy"></div>
+        <div class="reveal"><h3>Sleep anywhere. Almost.</h3><p>Some spots are quiet. Some are the middle of a roundabout. Keep the lantern low and make it to morning.</p></div>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-media"><img src="/images/steam/van_interior_pet_lav_616.gif" width="616" height="356" alt="Petting a cat inside the camper van" loading="lazy"></div>
+        <div class="reveal"><h3>Make the van a home</h3><p>Decorate the inside, fix it up and make room for the cats.</p></div>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-media"><img src="/images/steam/crafting_lav_616.gif" width="616" height="356" alt="Building a bed at the workbench" loading="lazy"></div>
+        <div class="reveal"><h3>Build your own furniture</h3><p>Beds, shelves and chairs, built at the workbench.</p></div>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-media"><img src="/images/steam/sling_v5_lav_616.gif" width="616" height="356" alt="Fishing from the beach with a slingcaster" loading="lazy"></div>
+        <div class="reveal"><h3>Fish off the beach</h3><p>Cast from the shore at the Coastal Cliffs.</p></div>
+      </div>
+
+      <div class="feature reveal">
+        <div class="feature-media"><img src="/images/steam/cookflip_lav_616.gif" width="616" height="356" alt="Flipping a trout in the pan at camp" loading="lazy"></div>
+        <div class="reveal"><h3>Cook what you catch</h3><p>Dinner at camp, then find a place for the night.</p></div>
+      </div>
+
+      <div class="quick">
+        <div class="reveal"><h3>The locals</h3><p>Some of them knew Walter. Get to know them and they'll write to you.</p></div>
+        <div class="reveal"><h3>Romance</h3><p>Sit with someone at sunset and see where it goes.</p></div>
+        <div class="reveal"><h3>Cozy stealth</h3><p>There's no combat. You just need somewhere to park.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
+  <section class="gallery center" id="gallery">
+    <div class="container">
+      <span class="kicker reveal">Snapshots</span>
+      <h2 class="reveal">Days and nights</h2>
+      <div class="shots reveal">
+        <button class="shot" data-full="/images/steam/rooftop-night.png"><img src="/images/steam/rooftop-night-1280.png" width="1280" height="720" alt="Camping on a rooftop at night" loading="lazy"><span>A rooftop for the night</span></button>
+        <button class="shot" data-full="/images/steam/cooking-gazebo.png"><img src="/images/steam/cooking-gazebo-1280.png" width="1280" height="720" alt="Cooking at the gazebo" loading="lazy"><span>Dinner at the gazebo</span></button>
+        <button class="shot" data-full="/images/steam/van-interior.png"><img src="/images/steam/van-interior-1280.png" width="1280" height="720" alt="Inside the camper van" loading="lazy"><span>Inside the van</span></button>
+        <button class="shot" data-full="/images/steam/dumpster.png"><img src="/images/steam/dumpster-1280.png" width="1280" height="720" alt="Stealth camping inside a dumpster" loading="lazy"><span>Not the best spot</span></button>
+        <button class="shot" data-full="/images/steam/caught.png"><img src="/images/steam/caught-1280.png" width="1280" height="720" alt="Getting caught" loading="lazy"><span>Caught</span></button>
+        <button class="shot" data-full="/images/steam/crafting-bed.png"><img src="/images/steam/crafting-bed-1280.png" width="1280" height="720" alt="Building a bed at the workbench" loading="lazy"><span>A new bed</span></button>
+      </div>
+      <p class="wip-note">Work in progress.</p>
+    </div>
+  </section>
+
+  <!-- NIGHT: the same cliff after dark, fire lit -->
+  <section class="night" id="wishlist">
+    <div class="night-scene">
+      <div class="stage" id="nightStage" aria-hidden="true">
+        <div class="plane" data-depth="0">
+          <img class="layer sky-top graded" src="/images/title/sky_top.png" alt="">
+          <img class="layer full" src="/images/title/sky_night.png" alt="">
+          <div class="stars"></div>
+          <div class="moon-halo"></div>
+          <img class="layer moon" src="/images/title/moon.png" alt="">
+        </div>
+        <div class="plane">
+          <img class="layer full graded" src="/images/title/mid.png" alt="">
+          <img class="layer full graded" src="/images/title/fg.png" alt="">
+          <div class="sway graded" data-name="gold" data-x="436" data-y="44" data-w="168" data-h="232"></div>
+          <div class="sway graded" data-name="red" data-x="500" data-y="28" data-w="140" data-h="264"></div>
+          <img class="layer full graded" src="/images/title/right_front.png" alt="">
+          <img class="layer full graded" src="/images/title/van.png" alt="">
+          <img class="layer full glow-add" src="/images/title/window_glow.png" alt="">
+          <div class="layer campfire"></div>
+          <img class="layer full graded" src="/images/title/fern_front.png" alt="">
+          <div class="fire-glow"></div>
+          <div class="fireflies"></div>
+        </div>
+      </div>
+      <div class="night-copy">
+        <span class="kicker reveal">Night falls</span>
+        <h2 class="reveal">Find a spot for the night</h2>
+        <p class="reveal">Wishlist Park &amp; Hide on the Epic Games Store to hear when it's out.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-epic" href="https://store.epicgames.com/p/park-and-hide-9b540d" target="_blank" rel="noopener"><span>Wishlist on</span><img src="/images/epic/egs-logo-horizontal-white.svg" alt="Epic Games Store" width="84" height="30"></a>
+          <a class="btn btn-discord" href="https://discord.gg/yDVavx8ad" target="_blank" rel="noopener"><img src="/images/discord/discord-symbol-blurple.svg" alt="" width="24" height="18"><span>Join our Discord!</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="follow center">
+    <div class="container">
+      <span class="kicker">Follow</span>
+      <h2>The devlog</h2>
+      <p style="margin-top:.6rem">I post updates on the devlog as I make the game.</p>
+      <div class="socials">
+        <a href="/blog/">Devlog</a>
+        <a href="https://discord.gg/yDVavx8ad" target="_blank" rel="noopener">Discord</a>
+        <a href="https://instagram.com/openmeadowgames" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/openmeadowgames" target="_blank" rel="noopener">Twitter / X</a>
+        <a href="https://bsky.app/profile/openmeadowgames.bsky.social" target="_blank" rel="noopener">Bluesky</a>
+        <a href="https://tiktok.com/@open.meadow.games" target="_blank" rel="noopener">TikTok</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </div>
+  </section>
+</main>
+
 <footer>
-  <p>© 2026 <span>Open Meadow Games</span>, Vancouver, British Columbia, Canada. All rights reserved.</p>
-  <p style="margin-top:0.5rem;font-size:0.78rem;">All artwork, videos, screenshots, and text on this site, including all game content shown, are the property of Open Meadow Games and may not be reproduced or redistributed without written permission.</p>
-  <p class="legal-links"><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <button type="button" class="omg-cookie-link" onclick="omgCookieSettings()">Cookie settings</button></p>
+  <p>© 2026 <a href="/">Open Meadow Games</a>, Vancouver, British Columbia, Canada. All rights reserved.</p>
+  <p>All artwork, videos, screenshots, and text on this site, including all game content shown, are the property of Open Meadow Games and may not be reproduced or redistributed without written permission.</p>
+  <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <button type="button" onclick="omgCookieSettings()">Cookie settings</button></p>
 </footer>
 
-<script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.15 });
-  reveals.forEach(r => observer.observe(r));
-</script>
+<dialog class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Close">×</button>
+  <img src="" alt="">
+</dialog>
 
+<script>
+(() => {
+  const ART = '/images/title/';
+  if (new URLSearchParams(location.search).has('preview')) document.documentElement.classList.add('preview');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero');
+  const heroBox = hero.querySelector('.hero-sticky');
+  const heroStage = document.getElementById('heroStage');
+  const nightScene = document.querySelector('.night-scene');
+  const nightStage = document.getElementById('nightStage');
+
+  // ---- whole-number pixel scale, so the art stays crisp ----
+  // the stage is cropped around this art x (the van) when the window is narrow
+  const FOCUS_X = 400;
+  function fit(stage, box) {
+    const w = box.clientWidth, h = box.clientHeight;
+    let s = Math.max(1, Math.ceil(w / 640));
+    if (600 * s < h) s = Math.ceil(h / 600); // the stage is 600 art px tall with sky_top
+    if (innerWidth < 640) s = Math.max(s, 2);
+    stage.style.setProperty('--s', s);
+    const stageW = 640 * s;
+    let left = 0;
+    // wide screens: keep the right edge (van + maples) and leave the sky and sea for the text;
+    // narrow screens: centre on the van
+    if (stageW > w) left = w >= 900 ? w - stageW : Math.min(0, Math.max(w - stageW, w / 2 - 466 * s));
+    stage.style.left = Math.round(left) + 'px';
+    return s;
+  }
+  let heroS = 2, nightS = 2;
+  function fitAll() {
+    heroS = fit(heroStage, heroBox);
+    nightS = fit(nightStage, nightScene);
+    document.documentElement.style.setProperty('--ls', innerWidth < 640 ? 1 : 2);
+    document.querySelectorAll('.sway').forEach(placeSway);
+    document.querySelectorAll('.cloud').forEach(c => placeCloud(c));
+  }
+
+  // ---- the trees' sway loops (8 frames, 0.2 s each, as in the title scene) ----
+  function placeSway(el) {
+    const s = el.closest('.stage') === heroStage ? heroS : nightS;
+    const w = +el.dataset.w, h = +el.dataset.h;
+    Object.assign(el.style, {
+      left: el.dataset.x * s + 'px', top: (240 + +el.dataset.y) * s + 'px',
+      width: w * s + 'px', height: h * s + 'px', backgroundSize: `${w * s * 8}px ${h * s}px`
+    });
+  }
+  const SWAY_ON = new URLSearchParams(location.search).has('sway');
+  document.querySelectorAll('.sway').forEach(el => {
+    el.style.backgroundImage = `url(${ART}sway/${el.dataset.name}_sheet.png)`;
+  });
+
+  // ---- clouds: the title scene's own list, drifting east ----
+  const CLOUDS = [[0, 30, 4, false], [1, 330, -2, false], [3, 290, -150, false],
+    [4, 190, -42, false], [2, 470, -70, true], [2, 15, -205, true], [4, 570, -190, true]];
+  const CLOUD_W = [153, 156, 149, 272, 64];
+  const cloudPlane = heroStage.querySelector('.clouds');
+  const clouds = CLOUDS.map(([i, x, y, flip]) => {
+    const im = document.createElement('img');
+    im.src = ART + 'clouds/cloud_' + i + '.png'; im.alt = ''; im.className = 'cloud';
+    if (flip) im.style.transform = 'scaleX(-1)';
+    if (y < -60) im.style.filter = 'brightness(.9) saturate(.85)';
+    cloudPlane.appendChild(im);
+    const w = CLOUD_W[i];
+    const speed = 4 + (1.5 - 4) * Math.min(1, Math.max(0, (w - 60) / 200));
+    im._c = { x, y, w, speed };
+    return im;
+  });
+  function placeCloud(im) {
+    const c = im._c, s = heroS;
+    im.style.width = c.w * s + 'px';
+    im.style.left = Math.round(c.x) * s + 'px';
+    im.style.top = (240 + c.y) * s + 'px';
+  }
+
+  // ---- cats breathing: the inhale overlay shows for part of each breath ----
+  const cats = [...heroStage.querySelectorAll('.cat-in')];
+
+  // ---- falling leaves from the maples' canopy, on a breeze out to sea ----
+  const LEAF_COLORS = ['#e35c48', '#fe9a83', '#b42c35', '#d3752c', '#de9e4a', '#b25026', '#cb3237'];
+  const leafBox = heroStage.querySelector('.leaves');
+  const leaves = [];
+  function spawnLeaf(prewarm) {
+    const el = document.createElement('span');
+    el.className = 'leaf';
+    el.style.background = LEAF_COLORS[Math.random() * LEAF_COLORS.length | 0];
+    leafBox.appendChild(el);
+    const L = {
+      el, x: 450 + Math.random() * 180, y: 80 + Math.random() * 140,
+      vx: -(6 + Math.random() * 8), vy: 7 + Math.random() * 6,
+      ph: Math.random() * 6.28, rock: 6 + Math.random() * 6, big: Math.random() < .35,
+      ground: 300 + Math.random() * 45, rest: 0
+    };
+    if (prewarm) { const t = Math.random() * 10; L.x += L.vx * t; L.y += L.vy * t; }
+    if (L.big) { el.style.width = 'calc(2px * var(--s))'; }
+    leaves.push(L);
+  }
+
+  // ---- night band: stars, fireflies, lit campfire ----
+  const starBox = nightStage.querySelector('.stars');
+  for (let i = 0; i < 60; i++) {
+    const st = document.createElement('span');
+    st.className = 'star';
+    const x = Math.random() * 640, y = 240 + Math.random() * 140;
+    if (Math.hypot(x - 300, y - 335) < 30) continue;
+    st._p = [x, y];
+    st.style.setProperty('--tw', (2 + Math.random() * 4).toFixed(2) + 's');
+    st.style.animationDelay = (-Math.random() * 4).toFixed(2) + 's';
+    st.style.opacity = (.4 + Math.random() * .6).toFixed(2);
+    starBox.appendChild(st);
+  }
+  const flyBox = nightStage.querySelector('.fireflies');
+  const flies = [...Array(12)].map(() => {
+    const el = document.createElement('span'); el.className = 'firefly'; flyBox.appendChild(el);
+    return { el, x: 300 + Math.random() * 340, y: 410 + Math.random() * 160, ph: Math.random() * 6.28, sp: .4 + Math.random() * .6 };
+  });
+  const fire = nightStage.querySelector('.campfire');
+  const navFire = document.querySelector('.nav-fire');
+
+  fitAll();
+  addEventListener('resize', fitAll);
+  for (let i = 0; i < 14; i++) spawnLeaf(true);
+
+  // ---- parallax on scroll: far planes lag behind ----
+  const planes = [...heroStage.querySelectorAll('.plane')];
+  const hint = hero.querySelector('.scroll-hint');
+  function setPan(t) {
+    planes.forEach(p => {
+      const start = +p.dataset.pan || 0;
+      p.style.transform = `translateY(${Math.round(start * (1 - t)) * heroS}px)`;
+    });
+  }
+  const PAN_TEST = new URLSearchParams(location.search).get('pan');
+  function onScroll() {
+    if (PAN_TEST !== null) { setPan(+PAN_TEST); hint.style.opacity = 0; return; }
+    const track = hero.offsetHeight - heroBox.offsetHeight;
+    const p = Math.min(1, Math.max(0, scrollY / (track * .8)));
+    setPan(.5 - Math.cos(Math.PI * p) / 2);
+    hint.style.opacity = p > .05 ? 0 : 1;
+  }
+  if (reduced) { hero.style.height = 'auto'; setPan(1); hint.remove(); }
+  else { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll(); }
+
+  // ---- one clock for everything ----
+  let last = performance.now(), t = 0, leafTimer = 0;
+  function tick(now) {
+    const dt = Math.min(.1, (now - last) / 1000); last = now; t += dt;
+    const swayI = SWAY_ON ? Math.floor(t / .2) % 8 : 0;
+    document.querySelectorAll('.sway').forEach(el => {
+      el.style.backgroundPosition = `${-swayI * el.offsetWidth}px 0`;
+    });
+    clouds.forEach(im => {
+      const c = im._c; c.x += c.speed * dt;
+      if (c.x > 642) c.x = -c.w - 2;
+      im.style.left = Math.round(c.x) * heroS + 'px';
+    });
+    cats.forEach(c => {
+      const b = +c.dataset.breath, ph = +c.dataset.phase;
+      c.style.visibility = ((t / b + ph) % 1) < .42 ? 'visible' : 'hidden';
+    });
+    leafTimer -= dt;
+    if (leafTimer <= 0 && leaves.length < 22) { spawnLeaf(false); leafTimer = .5 + Math.random() * 1.2; }
+    for (let i = leaves.length - 1; i >= 0; i--) {
+      const L = leaves[i];
+      if (L.rest > 0) {
+        L.rest -= dt;
+        L.el.style.opacity = Math.max(0, L.rest / 3).toFixed(2);
+        if (L.rest <= 0) { L.el.remove(); leaves.splice(i, 1); }
+        continue;
+      }
+      L.x += L.vx * dt; L.y += L.vy * dt;
+      const rx = Math.sin(t * 1.7 + L.ph) * L.rock * .3;
+      // land on the cliff top; over the sea (x < 186) they fall out of the picture
+      if (L.y >= L.ground && L.x > 186) { L.rest = 3; }
+      if (L.y > 380 || L.x < -10) { L.el.remove(); leaves.splice(i, 1); continue; }
+      L.el.style.left = Math.round(L.x + rx) * heroS + 'px';
+      L.el.style.top = (240 + Math.round(L.y)) * heroS + 'px';
+    }
+    const fi = Math.floor(t / .11) % 8;
+    fire.style.backgroundPosition = `${-fi * fire.offsetWidth}px 0`;
+    navFire.style.backgroundPosition = `${-fi * 40}px 0`;
+    starBox.querySelectorAll('.star').forEach(st => {
+      st.style.left = Math.round(st._p[0]) * nightS + 'px';
+      st.style.top = Math.round(st._p[1]) * nightS + 'px';
+    });
+    flies.forEach(f => {
+      const x = f.x + Math.sin(t * f.sp + f.ph) * 18, y = f.y + Math.cos(t * f.sp * 1.3 + f.ph) * 8;
+      f.el.style.left = Math.round(x) * nightS + 'px';
+      f.el.style.top = Math.round(y) * nightS + 'px';
+      f.el.style.opacity = (.35 + .65 * Math.max(0, Math.sin(t * 1.6 + f.ph * 3))).toFixed(2);
+    });
+    if (!reduced) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // ---- lightbox ----
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shot').forEach(b => b.addEventListener('click', () => {
+    lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img').alt; lb.showModal();
+  }));
+  lb.querySelector('.lightbox-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  // ---- scroll reveal ----
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12, rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  if (new URLSearchParams(location.search).has('preview'))
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  const pp = new URLSearchParams(location.search).get('pan'); if (pp !== null) { removeEventListener('scroll', onScroll); setPan(+pp); hint.style.opacity = 0; }
+  if (new URLSearchParams(location.search).has('dbg')) document.body.dataset.dbg = [heroBox.clientHeight, heroStage.getBoundingClientRect().top, heroStage.getBoundingClientRect().height, heroS, innerHeight].join(',');
+})();
+</script>
 </body>
 </html>
