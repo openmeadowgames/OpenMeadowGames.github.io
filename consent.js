@@ -4,6 +4,8 @@
 (function () {
   var KEY = "omg_consent";
   var GA_ID = "G-NBWSTQCE01";
+  // translated pages set window.omgConsentText before this file: [label, question, policy link, yes, no]
+  var TXT = window.omgConsentText || ["Cookie choice", "Can we use Google Analytics cookies to count visits and see which pages people read? Nothing is loaded unless you say yes.", "Privacy Policy", "Accept", "Decline"];
 
   function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function setChoice(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -59,12 +61,12 @@
     var box = document.createElement("div");
     box.id = "omg-consent";
     box.setAttribute("role", "dialog");
-    box.setAttribute("aria-label", "Cookie choice");
+    box.setAttribute("aria-label", TXT[0]);
     box.innerHTML =
-      "<p>Can we use Google Analytics cookies to count visits and see which pages people read? " +
-      "Nothing is loaded unless you say yes. <a href=\"/privacy/\">Privacy Policy</a></p>" +
-      "<div class=\"omg-row\"><button type=\"button\" data-c=\"granted\">Accept</button>" +
-      "<button type=\"button\" data-c=\"denied\">Decline</button></div>";
+      "<p>" + TXT[1] +
+      " <a href=\"/privacy/\">" + TXT[2] + "</a></p>" +
+      "<div class=\"omg-row\"><button type=\"button\" data-c=\"granted\">" + TXT[3] + "</button>" +
+      "<button type=\"button\" data-c=\"denied\">" + TXT[4] + "</button></div>";
     box.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-c]");
       if (!b) return;

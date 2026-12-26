@@ -133,8 +133,9 @@
     /* ── Hero: the title scene, rebuilt from its layers ── */
     /* the hero is a scroll track: the scene sticks while you scroll through it,
        and the scroll drives the title screen's opening pan (sky first, then down) */
-    .hero { position: relative; height: 230vh; background: var(--dusk-top); }
-    .hero-sticky { position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; }
+    .hero { position: relative; background: #c799b0; }
+    .title-canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+    .hero-sticky { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
     .scroll-hint {
       position: absolute; left: 50%; bottom: 46px; z-index: 5; transform: translateX(-50%);
       font-family: "Pixelify Sans", sans-serif; color: #fff; font-size: 1rem; text-align: center;
@@ -186,8 +187,38 @@
       .btn { font-size: 1.05rem; padding: .65em 1.1em; }
       .logo { margin-left: 0; }
       .hero-actions { justify-content: center; }
+      /* the text block stays short, title.js sizes the logo and the scene so the van is never covered */
+      .hero-copy { padding: 78px 12px 0; gap: .55rem; }
+      .hero-copy .status { font-size: .85rem; }
+      .hero-copy h1 { line-height: 0; }
+      .hero-copy .logo { width: auto; height: var(--logo-h, 120px); }
+      .hero-copy .tagline { font-size: 1.12rem; line-height: 1.3; text-wrap: balance;
+        text-shadow: 0 0 3px #3d2f4f, 0 0 3px #3d2f4f, 0 1px 2px #3d2f4f, 0 0 12px rgba(61,47,79,.7); }
+      .hero-copy .hero-actions { flex-wrap: nowrap; gap: .5rem; margin-top: 0; }
+      .hero-copy .btn { font-size: .92rem; padding: 0 .8em; height: 44px; white-space: nowrap; }
+      .hero-copy .btn-epic img { height: 24px; }
+      .hero-copy .btn-discord img { width: 20px; }
     }
+    @media (max-width: 640px) and (max-height: 620px) { .hero-copy .status { display: none; } }
+    @media (max-width: 400px) { html[lang^="zh"] .hero-copy .btn { font-size: .8rem; padding: 0 .5em; } html[lang^="zh"] .hero-copy .btn-epic img { height: 20px; } }
+    @media (max-width: 350px) { .hero-copy .btn { font-size: .8rem; padding: 0 .6em; } .hero-copy .btn-epic img { height: 20px; } }
+    @media (max-width: 350px) { html[lang^="zh"] .hero-copy .btn { font-size: .7rem; } html[lang^="zh"] .hero-copy .btn-epic img { height: 18px; } }
 
+
+    /* the cookie box keeps off the campfire and the cats: left over the sea, a bar along the bottom on phones */
+    body #omg-consent { margin: 0; right: auto; max-width: min(420px, calc(100vw - 2rem)); }
+    @media (max-height: 860px) {
+      body #omg-consent { bottom: .7rem; padding: .6rem .9rem .7rem; font-size: .82rem; line-height: 1.35; }
+      body #omg-consent p { margin-bottom: .4rem; }
+      body #omg-consent button { padding: .35rem 1rem; }
+    }
+    @media (max-width: 640px) {
+      body #omg-consent { left: 0; right: 0; bottom: 0; max-width: none; border-radius: 12px 12px 0 0; padding: .7rem 1rem .8rem; font-size: .85rem; line-height: 1.4; }
+      body #omg-consent p { margin-bottom: .5rem; }
+      body #omg-consent { display: flex; align-items: center; gap: .8rem; padding: .6rem .8rem; font-size: .78rem; }
+      body #omg-consent p { margin: 0; flex: 1; }
+      body #omg-consent .omg-row { flex-direction: column; flex-wrap: nowrap; gap: .4rem; }
+    }
 
     /* ── Sections ── */
     section { position: relative; padding: clamp(70px, 10vw, 120px) 24px; }
@@ -306,6 +337,25 @@
       .reveal { opacity: 1; transform: none; }
     }
   </style>
+  <!-- i18n --><link rel="alternate" hreflang="en" href="https://openmeadowgames.com/park-and-hide/"/>
+  <link rel="alternate" hreflang="zh-TW" href="https://openmeadowgames.com/zh-tw/park-and-hide/"/>
+  <link rel="alternate" hreflang="x-default" href="https://openmeadowgames.com/park-and-hide/"/>
+  <link rel="canonical" href="https://openmeadowgames.com/park-and-hide/"/>
+  <style>
+    .lang { position: relative; }
+    .lang summary { list-style: none; cursor: pointer; padding: .4em .7em; border-radius: 999px; color: var(--ink-soft); font-size: 1rem; white-space: nowrap; }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary:hover, .lang[open] summary { background: var(--lav); color: var(--ink); }
+    .lang ul { position: absolute; right: 0; top: calc(100% + .5rem); z-index: 30; list-style: none; padding: .4rem; border-radius: 14px;
+      background: var(--paper); box-shadow: 0 8px 24px rgba(61,47,79,.25); min-width: 11rem; }
+    .lang ul a { display: block; white-space: nowrap; padding: .45em .8em; border-radius: 10px; font-family: "Fredoka", system-ui, sans-serif !important; }
+    .lang ul a[aria-current] { font-weight: 700; color: var(--ink); }
+    .lang svg { display: none; width: 22px; height: 22px; vertical-align: middle; }
+    @media (max-width: 700px) {   /* phones: a globe and the Discord sign, their names stay for screen readers */
+      .lang summary { padding: .4em; } .lang summary span { display: none; } .lang svg { display: block; }
+      .nav .btn-discord span { display: none; }
+    }
+  </style><!-- /i18n -->
 </head>
 <body>
 
@@ -318,41 +368,18 @@
     <li class="hide-sm"><a class="nav-studio" href="/blog/">Devlog</a></li>
     <li><a class="btn btn-discord" href="https://discord.gg/yDVavx8ad" target="_blank" rel="noopener" aria-label="Join our Discord"><img src="/images/discord/discord-symbol-blurple.svg" alt="" width="24" height="18"><span>Join us on Discord</span></a></li>
     <li><a class="btn btn-epic" href="https://store.epicgames.com/p/park-and-hide-9b540d" target="_blank" rel="noopener"><span>Wishlist</span><img src="/images/epic/egs-logo-horizontal-white.svg" alt="on the Epic Games Store" width="66" height="24"></a></li>
+    <!-- i18n --><li><details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>English</span></summary><ul><li><a href="/park-and-hide/" lang="en" hreflang="en" aria-current=page>English</a></li><li><a href="/zh-tw/park-and-hide/" lang="zh-TW" hreflang="zh-TW">繁體中文（台灣）</a></li></ul></details></li><!-- /i18n -->
   </ul>
 </nav>
 
 <!-- HERO: the title screen's cliff at golden hour -->
 <header class="hero" id="top">
  <div class="hero-sticky">
-  <div class="stage" id="heroStage" aria-hidden="true">
-    <div class="plane" data-pan="240">
-      <img class="layer sky-top" src="/images/title/sky_top.png" alt="">
-      <img class="layer full" src="/images/title/sky.png" alt="">
-      <div class="sun-glow"></div>
-      <img class="layer sun" src="/images/title/sun.png" alt="">
-    </div>
-    <div class="plane clouds" data-pan="340"></div>
-    <div class="plane" data-pan="275">
-      <img class="layer full" src="/images/title/mid.png" alt="">
-    </div>
-    <div class="plane fg" data-pan="430">
-      <img class="layer full" src="/images/title/woods_glow.png" alt="">
-      <img class="layer full" src="/images/title/fg.png" alt="">
-      <div class="sway" data-name="gold" data-x="436" data-y="44" data-w="168" data-h="232"></div>
-      <div class="sway" data-name="red" data-x="500" data-y="28" data-w="140" data-h="264"></div>
-      <img class="layer full" src="/images/title/right_front.png" alt="">
-      <img class="layer full" src="/images/title/van.png" alt="">
-      <img class="layer full cat-in" data-breath="3.4" data-phase="0" src="/images/title/cat_0_in.png" alt="">
-      <img class="layer full cat-in" data-breath="4.1" data-phase="0.55" src="/images/title/cat_1_in.png" alt="">
-      <img class="layer campfire-cold" src="/images/title/campfire_cold.png" alt="">
-      <img class="layer full" src="/images/title/fern_front.png" alt="">
-      <div class="leaves"></div>
-    </div>
-  </div>
+  <canvas class="title-canvas" id="titleCanvas" role="img" aria-label="A camper van parked on a cliff above the sea at sunset, with two cats asleep on a blanket"></canvas>
 
   <div class="hero-copy">
     <span class="status">In development</span>
-    <h1><img class="logo" src="/images/park-and-hide-logo.png" alt="Park &amp; Hide: Cozy Stealth Camping" width="920" height="639"></h1>
+    <h1><img class="logo" src="/images/park-and-hide-logo-line.png" alt="Park &amp; Hide: Cozy Stealth Camping" width="920" height="639"></h1>
     <p class="tagline">A cozy stealth camping game about living out of a camper van.</p>
     <div class="hero-actions">
       <a class="btn btn-epic" href="https://store.epicgames.com/p/park-and-hide-9b540d" target="_blank" rel="noopener"><span>Wishlist on</span><img src="/images/epic/egs-logo-horizontal-white.svg" alt="Epic Games Store" width="84" height="30"></a>
@@ -360,7 +387,6 @@
       <a class="btn btn-ghost" href="/blog/">Read the devlog</a>
     </div>
   </div>
-  <div class="scroll-hint" aria-hidden="true">Scroll down<br>&#9660;</div>
  </div>
 </header>
 
@@ -393,7 +419,7 @@
       </div>
 
       <div class="feature reveal">
-        <div class="feature-media"><img src="/images/steam/sling_v5_lav_616.gif" width="616" height="356" alt="Fishing from the beach with a slingcaster" loading="lazy"></div>
+        <div class="feature-media"><img src="/images/steam/fishing_rod_lav_616.gif" width="616" height="356" alt="Fishing from the beach with a rod" loading="lazy"></div>
         <div class="reveal"><h3>Fish off the beach</h3><p>Cast from the shore at the Coastal Cliffs.</p></div>
       </div>
 
@@ -499,7 +525,6 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.querySelector('.hero');
   const heroBox = hero.querySelector('.hero-sticky');
-  const heroStage = document.getElementById('heroStage');
   const nightScene = document.querySelector('.night-scene');
   const nightStage = document.getElementById('nightStage');
 
@@ -520,18 +545,16 @@
     stage.style.left = Math.round(left) + 'px';
     return s;
   }
-  let heroS = 2, nightS = 2;
+  let nightS = 2;
   function fitAll() {
-    heroS = fit(heroStage, heroBox);
     nightS = fit(nightStage, nightScene);
     document.documentElement.style.setProperty('--ls', innerWidth < 640 ? 1 : 2);
     document.querySelectorAll('.sway').forEach(placeSway);
-    document.querySelectorAll('.cloud').forEach(c => placeCloud(c));
   }
 
   // ---- the trees' sway loops (8 frames, 0.2 s each, as in the title scene) ----
   function placeSway(el) {
-    const s = el.closest('.stage') === heroStage ? heroS : nightS;
+    const s = nightS;
     const w = +el.dataset.w, h = +el.dataset.h;
     Object.assign(el.style, {
       left: el.dataset.x * s + 'px', top: (240 + +el.dataset.y) * s + 'px',
@@ -542,52 +565,6 @@
   document.querySelectorAll('.sway').forEach(el => {
     el.style.backgroundImage = `url(${ART}sway/${el.dataset.name}_sheet.png)`;
   });
-
-  // ---- clouds: the title scene's own list, drifting east ----
-  const CLOUDS = [[0, 30, 4, false], [1, 330, -2, false], [3, 290, -150, false],
-    [4, 190, -42, false], [2, 470, -70, true], [2, 15, -205, true], [4, 570, -190, true]];
-  const CLOUD_W = [153, 156, 149, 272, 64];
-  const cloudPlane = heroStage.querySelector('.clouds');
-  const clouds = CLOUDS.map(([i, x, y, flip]) => {
-    const im = document.createElement('img');
-    im.src = ART + 'clouds/cloud_' + i + '.png'; im.alt = ''; im.className = 'cloud';
-    if (flip) im.style.transform = 'scaleX(-1)';
-    if (y < -60) im.style.filter = 'brightness(.9) saturate(.85)';
-    cloudPlane.appendChild(im);
-    const w = CLOUD_W[i];
-    const speed = 4 + (1.5 - 4) * Math.min(1, Math.max(0, (w - 60) / 200));
-    im._c = { x, y, w, speed };
-    return im;
-  });
-  function placeCloud(im) {
-    const c = im._c, s = heroS;
-    im.style.width = c.w * s + 'px';
-    im.style.left = Math.round(c.x) * s + 'px';
-    im.style.top = (240 + c.y) * s + 'px';
-  }
-
-  // ---- cats breathing: the inhale overlay shows for part of each breath ----
-  const cats = [...heroStage.querySelectorAll('.cat-in')];
-
-  // ---- falling leaves from the maples' canopy, on a breeze out to sea ----
-  const LEAF_COLORS = ['#e35c48', '#fe9a83', '#b42c35', '#d3752c', '#de9e4a', '#b25026', '#cb3237'];
-  const leafBox = heroStage.querySelector('.leaves');
-  const leaves = [];
-  function spawnLeaf(prewarm) {
-    const el = document.createElement('span');
-    el.className = 'leaf';
-    el.style.background = LEAF_COLORS[Math.random() * LEAF_COLORS.length | 0];
-    leafBox.appendChild(el);
-    const L = {
-      el, x: 450 + Math.random() * 180, y: 80 + Math.random() * 140,
-      vx: -(6 + Math.random() * 8), vy: 7 + Math.random() * 6,
-      ph: Math.random() * 6.28, rock: 6 + Math.random() * 6, big: Math.random() < .35,
-      ground: 300 + Math.random() * 45, rest: 0
-    };
-    if (prewarm) { const t = Math.random() * 10; L.x += L.vx * t; L.y += L.vy * t; }
-    if (L.big) { el.style.width = 'calc(2px * var(--s))'; }
-    leaves.push(L);
-  }
 
   // ---- night band: stars, fireflies, lit campfire ----
   const starBox = nightStage.querySelector('.stars');
@@ -612,63 +589,15 @@
 
   fitAll();
   addEventListener('resize', fitAll);
-  for (let i = 0; i < 14; i++) spawnLeaf(true);
-
-  // ---- parallax on scroll: far planes lag behind ----
-  const planes = [...heroStage.querySelectorAll('.plane')];
-  const hint = hero.querySelector('.scroll-hint');
-  function setPan(t) {
-    planes.forEach(p => {
-      const start = +p.dataset.pan || 0;
-      p.style.transform = `translateY(${Math.round(start * (1 - t)) * heroS}px)`;
-    });
-  }
-  const PAN_TEST = new URLSearchParams(location.search).get('pan');
-  function onScroll() {
-    if (PAN_TEST !== null) { setPan(+PAN_TEST); hint.style.opacity = 0; return; }
-    const track = hero.offsetHeight - heroBox.offsetHeight;
-    const p = Math.min(1, Math.max(0, scrollY / (track * .8)));
-    setPan(.5 - Math.cos(Math.PI * p) / 2);
-    hint.style.opacity = p > .05 ? 0 : 1;
-  }
-  if (reduced) { hero.style.height = 'auto'; setPan(1); hint.remove(); }
-  else { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll(); }
 
   // ---- one clock for everything ----
-  let last = performance.now(), t = 0, leafTimer = 0;
+  let last = performance.now(), t = 0;
   function tick(now) {
     const dt = Math.min(.1, (now - last) / 1000); last = now; t += dt;
     const swayI = SWAY_ON ? Math.floor(t / .2) % 8 : 0;
     document.querySelectorAll('.sway').forEach(el => {
       el.style.backgroundPosition = `${-swayI * el.offsetWidth}px 0`;
     });
-    clouds.forEach(im => {
-      const c = im._c; c.x += c.speed * dt;
-      if (c.x > 642) c.x = -c.w - 2;
-      im.style.left = Math.round(c.x) * heroS + 'px';
-    });
-    cats.forEach(c => {
-      const b = +c.dataset.breath, ph = +c.dataset.phase;
-      c.style.visibility = ((t / b + ph) % 1) < .42 ? 'visible' : 'hidden';
-    });
-    leafTimer -= dt;
-    if (leafTimer <= 0 && leaves.length < 22) { spawnLeaf(false); leafTimer = .5 + Math.random() * 1.2; }
-    for (let i = leaves.length - 1; i >= 0; i--) {
-      const L = leaves[i];
-      if (L.rest > 0) {
-        L.rest -= dt;
-        L.el.style.opacity = Math.max(0, L.rest / 3).toFixed(2);
-        if (L.rest <= 0) { L.el.remove(); leaves.splice(i, 1); }
-        continue;
-      }
-      L.x += L.vx * dt; L.y += L.vy * dt;
-      const rx = Math.sin(t * 1.7 + L.ph) * L.rock * .3;
-      // land on the cliff top; over the sea (x < 186) they fall out of the picture
-      if (L.y >= L.ground && L.x > 186) { L.rest = 3; }
-      if (L.y > 380 || L.x < -10) { L.el.remove(); leaves.splice(i, 1); continue; }
-      L.el.style.left = Math.round(L.x + rx) * heroS + 'px';
-      L.el.style.top = (240 + Math.round(L.y)) * heroS + 'px';
-    }
     const fi = Math.floor(t / .11) % 8;
     fire.style.backgroundPosition = `${-fi * fire.offsetWidth}px 0`;
     navFire.style.backgroundPosition = `${-fi * 40}px 0`;
@@ -701,9 +630,8 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   if (new URLSearchParams(location.search).has('preview'))
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-  const pp = new URLSearchParams(location.search).get('pan'); if (pp !== null) { removeEventListener('scroll', onScroll); setPan(+pp); hint.style.opacity = 0; }
-  if (new URLSearchParams(location.search).has('dbg')) document.body.dataset.dbg = [heroBox.clientHeight, heroStage.getBoundingClientRect().top, heroStage.getBoundingClientRect().height, heroS, innerHeight].join(',');
 })();
 </script>
+<script src="/park-and-hide/title.js" defer></script>
 </body>
 </html>
